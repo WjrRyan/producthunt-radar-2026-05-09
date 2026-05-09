@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Hunt 最近新品雷达</title>
+  <meta name="description" content="Product Hunt 近期新品速览：AI agents、开发者工具、voice-first apps 和效率工具。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f1e6;
+      --paper-2: #fffaf0;
+      --ink: #201a16;
+      --muted: #6f6257;
+      --line: #2a211a;
+      --orange: #ff6154;
+      --blue: #1a6fb3;
+      --green: #2d8a66;
+      --gold: #bb7d22;
+      --violet: #7653a8;
+      --shadow: 8px 8px 0 #201a16;
+      --soft-shadow: 0 18px 50px rgba(32, 26, 22, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, rgba(32, 26, 22, .04) 1px, transparent 1px) 0 0 / 34px 34px,
+        linear-gradient(rgba(32, 26, 22, .035) 1px, transparent 1px) 0 0 / 34px 34px,
+        var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+      letter-spacing: 0;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1240px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border: 2px solid var(--line);
+      background: var(--paper-2);
+      box-shadow: 5px 5px 0 var(--line);
+      padding: 10px 12px;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 13px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: var(--orange);
+      border: 2px solid var(--line);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 3px 3px 0 var(--line);
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .source-link {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 7px 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero {
+      min-height: clamp(480px, 78vh, 760px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(340px, .7fr);
+      gap: 24px;
+      align-items: end;
+      padding: 42px 0 28px;
+      position: relative;
+    }
+
+    .hero-copy {
+      padding-bottom: clamp(20px, 7vh, 80px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      border: 2px solid var(--line);
+      background: #ffffff;
+      box-shadow: 4px 4px 0 var(--line);
+      padding: 7px 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(45, 138, 102, .7);
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      to {
+        box-shadow: 0 0 0 12px rgba(45, 138, 102, 0);
+      }
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 860px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(48px, 8.6vw, 120px);
+      line-height: .88;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    .hero-lede {
+      max-width: 760px;
+      margin: 24px 0 0;
+      font-size: clamp(18px, 2.3vw, 27px);
+      line-height: 1.35;
+      color: #392f29;
+    }
+
+    .hero-lede strong {
+      color: var(--orange);
+    }
+
+    .briefing {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .briefing-panel {
+      border: 2px solid var(--line);
+      background: var(--paper-2);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .briefing-panel h2 {
+      margin: 0 0 14px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 25px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .briefing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 12px;
+      min-height: 94px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-value {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 36px;
+      line-height: .9;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .trend-strip {
+      display: grid;
+      grid-template-columns: 1.2fr .9fr 1fr .8fr;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .trend {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      background: #fff;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trend b {
+      font-size: 14px;
+    }
+
+    .trend span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .trend:nth-child(1) {
+      border-top: 7px solid var(--blue);
+    }
+
+    .trend:nth-child(2) {
+      border-top: 7px solid var(--orange);
+    }
+
+    .trend:nth-child(3) {
+      border-top: 7px solid var(--green);
+    }
+
+    .trend:nth-child(4) {
+      border-top: 7px solid var(--gold);
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: .95;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 15px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 12px;
+      margin: 20px 0;
+      align-items: center;
+    }
+
+    .search {
+      width: 100%;
+      border: 2px solid var(--line);
+      background: #fff;
+      padding: 13px 14px;
+      box-shadow: 4px 4px 0 var(--line);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip {
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 12px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    .chip:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .product-card {
+      grid-column: span 4;
+      border: 2px solid var(--line);
+      background: var(--paper-2);
+      min-height: 330px;
+      box-shadow: 5px 5px 0 var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s ease, box-shadow .18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--line);
+    }
+
+    .card-band {
+      height: 12px;
+      background: var(--accent, var(--orange));
+      border-bottom: 2px solid var(--line);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .product-identity {
+      display: flex;
+      gap: 12px;
+      min-width: 0;
+      align-items: center;
+    }
+
+    .icon-shell {
+      width: 50px;
+      height: 50px;
+      border: 2px solid var(--line);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 3px 3px 0 var(--line);
+      flex: 0 0 auto;
+      overflow: hidden;
+    }
+
+    .icon-shell img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .rank {
+      border: 2px solid var(--line);
+      background: #fff;
+      padding: 6px 8px;
+      min-width: 54px;
+      text-align: center;
+      font-weight: 800;
+      box-shadow: 3px 3px 0 var(--line);
+      color: var(--accent, var(--orange));
+    }
+
+    .product-name {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .tagline {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .summary {
+      margin: 0;
+      line-height: 1.48;
+      color: #3d332e;
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #453a34;
+    }
+
+    .score {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .open-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid var(--line);
+      background: var(--ink);
+      color: #fff;
+      min-height: 42px;
+      font-weight: 800;
+      box-shadow: 4px 4px 0 var(--accent, var(--orange));
+      transition: transform .15s ease;
+    }
+
+    .open-link:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .feature-band {
+      margin-top: 36px;
+      border-top: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+      padding: 18px 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .signal {
+      background: var(--paper-2);
+      border: 2px solid var(--line);
+      box-shadow: 5px 5px 0 var(--line);
+      min-height: 180px;
+      padding: 15px;
+    }
+
+    .signal h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .signal p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.42;
+      font-size: 14px;
+    }
+
+    .signal-number {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--line);
+      background: var(--accent, var(--orange));
+      color: #fff;
+      font-weight: 900;
+      margin-bottom: 16px;
+      box-shadow: 3px 3px 0 var(--line);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      border: 2px solid var(--line);
+      background: var(--paper-2);
+      box-shadow: 5px 5px 0 var(--line);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 124px 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .timeline-date {
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .timeline-item h3 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    .timeline-item p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .timeline-score {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 2px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      border: 2px dashed var(--line);
+      background: rgba(255, 255, 255, .5);
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+      display: none;
+    }
+
+    .empty.show {
+      display: block;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-copy {
+        padding-bottom: 0;
+      }
+
+      .product-card {
+        grid-column: span 6;
+      }
+
+      .feature-band {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-score {
+        width: fit-content;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        width: calc(100% - 28px);
+        max-width: 1240px;
+        padding-top: 12px;
+      }
+
+      .topbar {
+        position: static;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topbar-meta {
+        width: 100%;
+        justify-content: space-between;
+        white-space: normal;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      h1 {
+        width: min(100%, 340px);
+        font-size: clamp(38px, 10.8vw, 45px);
+        line-height: .98;
+      }
+
+      .hero-lede {
+        width: min(100%, 340px);
+        overflow-wrap: anywhere;
+      }
+
+      .briefing-grid,
+      .trend-strip,
+      .controls,
+      .feature-band {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-row {
+        justify-content: flex-start;
+      }
+
+      .product-card {
+        grid-column: 1 / -1;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar" aria-label="页面信息">
+      <div class="brand">
+        <span class="brand-mark">P</span>
+        Product Hunt Radar
+      </div>
+      <div class="topbar-meta">
+        <span>2026-05-09 实时首页速览</span>
+        <a class="source-link" href="https://www.producthunt.com/" target="_blank" rel="noreferrer">打开来源</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> 最近新品观察</div>
+        <h1><span>Agent 时代的</span><span>工具管道，</span><span>正在 Product</span><span>Hunt 上长出来。</span></h1>
+        <p class="hero-lede">今天榜单最有意思的不是“又一个 AI app”，而是浏览器控制、邮箱日历、cron 调度、代码交付、反馈闭环这些让 agent 真正能干活的基础设施。<strong>热闹，但方向很清楚。</strong></p>
+      </div>
+
+      <aside class="briefing" aria-label="今日摘要">
+        <div class="briefing-panel">
+          <h2>今日读数</h2>
+          <div class="briefing-grid">
+            <div class="metric">
+              <span class="metric-value">15</span>
+              <span class="metric-label">精选新品进入本页</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">8</span>
+              <span class="metric-label">明显服务 AI agent 工作流</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">5</span>
+              <span class="metric-label">开发者/基础设施工具</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">3</span>
+              <span class="metric-label">voice-first 或语音相关产品</span>
+            </div>
+          </div>
+          <div class="trend-strip" aria-label="主要趋势">
+            <div class="trend"><b>Agent Ops</b><span>调度、浏览器、工具接入</span></div>
+            <div class="trend"><b>Voice UI</b><span>从输入法到社交通讯</span></div>
+            <div class="trend"><b>Dev Loop</b><span>反馈、代码、质量检查</span></div>
+            <div class="trend"><b>Hiring AI</b><span>招聘发现和匹配继续热</span></div>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <section class="section" aria-labelledby="products-title">
+      <div class="section-head">
+        <h2 class="section-title" id="products-title">今日新品</h2>
+        <p class="section-note">按 Product Hunt 今日首页和产品页信息整理。榜单是实时态，正式日榜归档可能稍后才会固定。</p>
+      </div>
+
+      <div class="controls" aria-label="筛选产品">
+        <input id="search" class="search" type="search" placeholder="搜索产品、类别或一句话描述">
+        <div class="filter-row" role="group" aria-label="类别筛选">
+          <button class="chip active" data-filter="all" type="button">全部</button>
+          <button class="chip" data-filter="Agent infra" type="button">Agent infra</button>
+          <button class="chip" data-filter="Developer" type="button">Developer</button>
+          <button class="chip" data-filter="Voice" type="button">Voice</button>
+          <button class="chip" data-filter="Work" type="button">Work</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      <div id="empty" class="empty">没筛到东西，换个关键词试试。</div>
+    </section>
+
+    <section class="feature-band" aria-label="趋势解读">
+      <article class="signal" style="--accent: var(--blue)">
+        <span class="signal-number">1</span>
+        <h3>Agent 缺的是手脚</h3>
+        <p>Codex in Chrome、Nylas CLI、ClawTick 都在补同一个问题：模型会思考之后，怎么安全地进浏览器、进邮箱日历、按时执行。</p>
+      </article>
+      <article class="signal" style="--accent: var(--orange)">
+        <span class="signal-number">2</span>
+        <h3>反馈链路更短</h3>
+        <p>BugDrop 这种“一段脚本到 GitHub issue”的产品说明，开发团队正在把用户反馈直接接进工程系统。</p>
+      </article>
+      <article class="signal" style="--accent: var(--green)">
+        <span class="signal-number">3</span>
+        <h3>语音还没冷</h3>
+        <p>Pop、Wispr Flow、AssemblyAI 这条线说明 voice-first 不是单点爆发，而是在输入、社交、开发 API 三层同时推进。</p>
+      </article>
+      <article class="signal" style="--accent: var(--gold)">
+        <span class="signal-number">4</span>
+        <h3>垂直工具变窄</h3>
+        <p>Manuscripts.app 这种非常具体的 academic workflow 工具很值得留意：越窄，越容易把体验做扎实。</p>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="yesterday-title">
+      <div class="section-head">
+        <h2 class="section-title" id="yesterday-title">昨天冒头</h2>
+        <p class="section-note">5 月 8 日榜单里，SEO/agent tools/voice social/hiring/mission control 是几个高频主题。</p>
+      </div>
+      <div class="timeline">
+        <a class="timeline-item" href="https://www.producthunt.com/leaderboard/daily/2026/5/8/all" target="_blank" rel="noreferrer">
+          <div class="timeline-date">May 8 #1</div>
+          <div>
+            <h3>RankSpot</h3>
+            <p>AI SEO Blog driven by deep competitor intelligence.</p>
+          </div>
+          <span class="timeline-score">524 pts</span>
+        </a>
+        <a class="timeline-item" href="https://www.producthunt.com/leaderboard/daily/2026/5/8/all" target="_blank" rel="noreferrer">
+          <div class="timeline-date">May 8 #2</div>
+          <div>
+            <h3>Monid 2.0</h3>
+            <p>OpenRouter for agent tools.</p>
+          </div>
+          <span class="timeline-score">417 pts</span>
+        </a>
+        <a class="timeline-item" href="https://www.producthunt.com/leaderboard/daily/2026/5/8/all" target="_blank" rel="noreferrer">
+          <div class="timeline-date">May 8 #3</div>
+          <div>
+            <h3>Flare</h3>
+            <p>AI-native voice-first social app for Gen Z.</p>
+          </div>
+          <span class="timeline-score">357 pts</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>整理时间：2026-05-09，中国时区会比 Product Hunt 日榜归档更早看到“today”实时态。</span>
+      <span>数据源：Product Hunt 首页、产品页、5 月 8 日日榜。</span>
+    </footer>
+  </main>
+
+  <script>
+    const products = [
+      {
+        rank: 1,
+        name: "Ghost",
+        tagline: "Open-source, self-hosted game servers",
+        summary: "开源专用游戏服务器平台，在自己的 Hetzner Cloud 账号里快速起 Minecraft、Valheim、Rust、Palworld、Terraria 等服务器。",
+        points: 115,
+        category: "Developer",
+        tags: ["Open Source", "Games", "Automation"],
+        domain: "useghost.sh",
+        url: "https://www.producthunt.com/products/ghost-8",
+        accent: "#1a6fb3"
+      },
+      {
+        rank: 2,
+        name: "How AI-pilled are you?",
+        tagline: "Curious how AI-fluent your organization is?",
+        summary: "P9 AI Fluency Index，用约 12 分钟给组织 AI fluency 打分，并给出下一阶段建议，参考 Ramp、Shopify、Zapier 等公开实践。",
+        points: 110,
+        category: "Work",
+        tags: ["AI", "Benchmark", "Teams"],
+        domain: "ai-pilled.com",
+        url: "https://www.producthunt.com/products/how-ai-pilled-are-you",
+        accent: "#7653a8"
+      },
+      {
+        rank: 3,
+        name: "Zappy by ZapDigits",
+        tagline: "Your AI reporting analyst",
+        summary: "面向 agency 的 AI 报告分析师，把营销数据变成客户可读的报告，支持 GA、Search Console、Google Business Profile 等。",
+        points: 105,
+        category: "Work",
+        tags: ["Analytics", "Marketing", "Reports"],
+        domain: "zapdigits.com",
+        url: "https://www.producthunt.com/products/zapdigits",
+        accent: "#bb7d22"
+      },
+      {
+        rank: 4,
+        name: "Prism",
+        tagline: "Hire the best candidates, not just the available",
+        summary: "招聘搜索不只看现有数据库和主动求职者，而是在开放人才市场里找高匹配候选人，并帮助快速个性化触达。",
+        points: 98,
+        category: "Work",
+        tags: ["Hiring", "AI", "Talent"],
+        domain: "tryprism.com",
+        url: "https://www.producthunt.com/products/prism-26",
+        accent: "#2d8a66"
+      },
+      {
+        rank: 5,
+        name: "Pop",
+        tagline: "Everyday messaging, voice first",
+        summary: "把语音消息做成一等公民：优秀转写、摘要/润色编辑器，还能通过编辑 transcript 来编辑音频内容。",
+        points: 86,
+        category: "Voice",
+        tags: ["Messaging", "Audio", "Transcription"],
+        domain: "getpop.chat",
+        url: "https://www.producthunt.com/products/pop-13",
+        accent: "#ff6154"
+      },
+      {
+        rank: 6,
+        name: "BugDrop",
+        tagline: "In-app feedback that creates GitHub Issues",
+        summary: "免费开源网站反馈组件。用户截图、标注并提交 bug 后，自动创建带截图的 GitHub issue，一段 script tag 接入。",
+        points: 83,
+        category: "Developer",
+        tags: ["Open Source", "GitHub", "UX"],
+        domain: "bugdrop.dev",
+        url: "https://www.producthunt.com/products/bugdrop-2",
+        accent: "#1a6fb3"
+      },
+      {
+        rank: 7,
+        name: "Codex in Chrome",
+        tagline: "Let Codex navigate and automate tasks in your browser",
+        summary: "Chrome 扩展，让 Codex app 控制浏览器，在后台 tab group 里导航网站、填表，并使用你的有效登录态完成任务。",
+        points: 80,
+        category: "Agent infra",
+        tags: ["Chrome", "AI", "Automation"],
+        domain: "openai.com",
+        url: "https://www.producthunt.com/products/openai",
+        accent: "#201a16"
+      },
+      {
+        rank: 8,
+        name: "nocal 4",
+        tagline: "The calendar that thinks like a workspace",
+        summary: "把一周变成项目板，会议、笔记、任务并排工作。4.0 覆盖 Mac、Windows、iOS、Android，并加入 Spaces 和 MCP server。",
+        points: 78,
+        category: "Agent infra",
+        tags: ["Calendar", "MCP", "Productivity"],
+        domain: "nocal.app",
+        url: "https://www.producthunt.com/products/nocal",
+        accent: "#2d8a66"
+      },
+      {
+        rank: 9,
+        name: "Omi A11Y",
+        tagline: "Web Accessibility Scanner Extension",
+        summary: "免费 Chrome 扩展，在浏览器里扫描 WCAG 2.1 A/AA 问题，直接告诉你哪里坏了、为什么重要、如何修。",
+        points: 74,
+        category: "Developer",
+        tags: ["Accessibility", "Chrome", "WCAG"],
+        domain: "omi-a11y.pages.dev",
+        url: "https://www.producthunt.com/products/omi-a11y-accessibility-scanner",
+        accent: "#7653a8"
+      },
+      {
+        rank: 10,
+        name: "Glowix",
+        tagline: "Keep your Mac display awake exactly when you need it",
+        summary: "Mac 菜单栏工具，控制屏幕保持唤醒的时间和场景，属于轻量但高频的生产力小工具。",
+        points: 73,
+        category: "Work",
+        tags: ["Mac", "Menu Bar", "Productivity"],
+        domain: "producthunt.com",
+        url: "https://www.producthunt.com/",
+        accent: "#bb7d22"
+      },
+      {
+        rank: 11,
+        name: "ClawTick",
+        tagline: "Cron jobs for AI agents",
+        summary: "专门给 AI agents 的云调度器。一个 CLI 命令调度 LangChain、CrewAI 或 webhook 任务，带监控、告警、重试和执行日志。",
+        points: 72,
+        category: "Agent infra",
+        tags: ["Scheduler", "Agents", "CLI"],
+        domain: "clawtick.com",
+        url: "https://www.producthunt.com/products/clawtick",
+        accent: "#ff6154"
+      },
+      {
+        rank: 12,
+        name: "Manuscripts.app",
+        tagline: "For academics who have outgrown the spreadsheet tracker",
+        summary: "面向学术作者的 Mac app，专注追踪论文投稿、返修、审稿意见和版本，不做云同步，不订阅，数据留在本机。",
+        points: 70,
+        category: "Work",
+        tags: ["Mac", "Academia", "Local-first"],
+        domain: "manuscripts-app.com",
+        url: "https://www.producthunt.com/products/manuscripts-app",
+        accent: "#2d8a66"
+      },
+      {
+        rank: 13,
+        name: "MolmoAct 2",
+        tagline: "Open robotics model that reasons in 3D before acting",
+        summary: "Ai2 的开源 Action Reasoning Model，先做 3D 推理再指导机器人动作，支持双臂任务，面向机器人研究和 ML 工程。",
+        points: 75,
+        category: "Agent infra",
+        tags: ["Robotics", "Open Model", "3D"],
+        domain: "allenai.org",
+        url: "https://www.producthunt.com/products/allen-institute-of-artificial-intelligence",
+        accent: "#7653a8"
+      },
+      {
+        rank: 14,
+        name: "Nylas CLI",
+        tagline: "Email, calendar, and contacts for AI agents",
+        summary: "给 AI agents 一个真实邮箱、日历和联系人入口，通过一个 auth flow 接 Gmail、Outlook、Exchange、Yahoo、iCloud 和 IMAP。",
+        points: 68,
+        category: "Agent infra",
+        tags: ["Email", "Calendar", "Contacts"],
+        domain: "nylas.com",
+        url: "https://www.producthunt.com/products/nylas",
+        accent: "#1a6fb3"
+      },
+      {
+        rank: 15,
+        name: "Staff.rip",
+        tagline: "Describe a code change in plain language and ship it",
+        summary: "用自然语言描述代码变更，让 AI 在前端、后端、微服务或基础设施里执行；可托管也可自托管。",
+        points: 66,
+        category: "Developer",
+        tags: ["AI Coding", "Self-hosted", "Engineering"],
+        domain: "staff.rip",
+        url: "https://www.producthunt.com/products/staff-rip",
+        accent: "#ff6154"
+      }
+    ];
+
+    const grid = document.querySelector("#productGrid");
+    const empty = document.querySelector("#empty");
+    const search = document.querySelector("#search");
+    const chips = [...document.querySelectorAll(".chip")];
+    let activeFilter = "all";
+
+    function iconUrl(domain) {
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+    }
+
+    function card(product) {
+      const tags = product.tags.map(tag => `<span class="tag">${tag}</span>`).join("");
+      return `
+        <article class="product-card" style="--accent: ${product.accent}" data-category="${product.category}">
+          <div class="card-band"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <div class="product-identity">
+                <div class="icon-shell">
+                  <img src="${iconUrl(product.domain)}" alt="${product.name} icon" loading="lazy">
+                </div>
+                <div>
+                  <h3 class="product-name">${product.name}</h3>
+                  <p class="tagline">${product.tagline}</p>
+                </div>
+              </div>
+              <div class="rank">#${product.rank}</div>
+            </div>
+            <p class="summary">${product.summary}</p>
+            <div class="meta-row">
+              ${tags}
+              <span class="score">${product.points} pts</span>
+            </div>
+            <a class="open-link" href="${product.url}" target="_blank" rel="noreferrer">查看 Product Hunt</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const filtered = products.filter(product => {
+        const haystack = [
+          product.name,
+          product.tagline,
+          product.summary,
+          product.category,
+          product.tags.join(" ")
+        ].join(" ").toLowerCase();
+        const matchesSearch = !q || haystack.includes(q);
+        const matchesFilter = activeFilter === "all" || product.category === activeFilter;
+        return matchesSearch && matchesFilter;
+      });
+
+      grid.innerHTML = filtered.map(card).join("");
+      empty.classList.toggle("show", filtered.length === 0);
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(item => item.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        render();
+      });
+    });
+
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
